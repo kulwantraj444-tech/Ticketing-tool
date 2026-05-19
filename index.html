@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalIT Help - Enterprise Ecosystem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body class="bg-gray-100 text-slate-900 font-sans">
+
+    <!-- BOTTOM MOBILE APP-STYLE NAV FOR SMARTPHONES / TOP NAV FOR DESKTOP -->
+    <nav class="bg-slate-950 text-white sticky top-0 z-50 px-4 py-3 shadow-md">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="#" onclick="navigate('home')" class="text-xl font-black text-blue-400 flex items-center gap-1">
+                <i class="fa-solid fa-shield-virus"></i> LocalIT <span class="text-xs bg-blue-900 px-2 py-0.5 rounded text-white">PRO</span>
+            </a>
+            <div class="flex items-center gap-3 text-xs sm:text-sm">
+                <button onclick="navigate('jobs-feed')" class="hover:text-blue-400 font-medium">Radar</button>
+                <button onclick="navigate('hardware-shop')" class="hover:text-blue-400 font-medium">Market</button>
+                <button onclick="navigate('job-board')" class="text-green-400 font-medium">🚀 IT Jobs</button>
+                <button onclick="navigate('support-panel')" class="text-gray-300"><i class="fa-solid fa-headset"></i> Help</button>
+                <span id="nav-badge" class="bg-red-500 text-[10px] px-2 py-0.5 rounded font-bold">Locked</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- WALLET & LOYALTY POINTS HEADER BAR (VISIBLE WHEN LOGGED IN) -->
+    <div id="wallet-bar" class="hidden bg-slate-900 text-slate-300 text-xs py-2 px-4 shadow-inner">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <span id="welcome-user">Account Active</span>
+            <div class="flex gap-4">
+                <span class="text-amber-400 font-bold"><i class="fa-solid fa-coins"></i> Reward Points: <span id="reward-points">150</span></span>
+                <button onclick="redeemPoints()" class="bg-amber-500 text-slate-950 font-black px-2 py-0.5 rounded text-[10px]">Redeem</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 1: GATEWAY & HOMEPAGE
+    ========================================== -->
+    <div id="home" class="tab-content active">
+        <header class="bg-gradient-to-br from-slate-950 to-blue-950 text-white py-12 px-4 text-center">
+            <h1 class="text-3xl sm:text-4xl font-black tracking-tight">Dehradun's Zero-Poaching IT Grid</h1>
+            <p class="text-sm text-slate-400 mt-2 max-w-xl mx-auto">Anonymous bidding, cloud-masked secure call lines, in-app map navigation routing, and instant integrated hardware trading.</p>
+            <div class="mt-6 flex justify-center gap-3">
+                <button onclick="openLogin('Customer')" class="bg-blue-600 text-white font-bold text-xs px-5 py-3 rounded-xl shadow-md">Customer Login</button>
+                <button onclick="openLogin('Engineer')" class="bg-emerald-600 text-white font-bold text-xs px-5 py-3 rounded-xl shadow-md">Engineer Portal</button>
+            </div>
+        </header>
+
+        <!-- Dynamic Invoice View Display Overlay Block -->
+        <div id="invoice-display" class="hidden max-w-md mx-auto my-6 p-6 bg-white border-2 border-dashed border-gray-300 rounded-xl shadow-sm">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h4 class="font-black text-gray-800 text-sm"><i class="fa-solid fa-file-invoice-dollar text-blue-600"></i> GST TAX INVOICE</h4>
+                <span class="text-[10px] bg-green-100 text-green-800 font-bold px-2 py-0.5 rounded">PAID</span>
+            </div>
+            <div class="text-xs text-gray-600 space-y-1 mt-3 font-mono">
+                <p><strong>Invoice ID:</strong> INV-2026-99011</p>
+                <p><strong>Platform:</strong> LocalIT Help Dehradun Corp</p>
+                <p id="invoice-holder"><strong>Issued To:</strong> Subscriber</p>
+                <hr class="my-2">
+                <p class="flex justify-between"><span>Premium Operational License Pass</span> <strong id="invoice-price">₹0.00</strong></p>
+                <p class="flex justify-between"><span>CGST (9%)</span> <span>Included</span></p>
+                <p class="flex justify-between"><span>SGST (9%)</span> <span>Included</span></p>
+                <hr class="my-2">
+                <p class="flex justify-between text-sm font-bold text-slate-900"><span>Total Paid Amount:</span> <span id="invoice-total">₹0.00</span></p>
+            </div>
+            <button onclick="document.getElementById('invoice-display').classList.add('hidden')" class="mt-4 w-full bg-slate-900 text-white text-xs py-2 rounded-lg font-bold">Close Invoice Window</button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 2: SECURE AUTHENTICATION SCREEN
+    ========================================== -->
+    <div id="auth-screen" class="tab-content max-w-sm mx-auto px-4 py-12">
+        <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-200">
+            <h3 id="auth-title" class="text-lg font-black text-gray-800 mb-1">Account Sign-In</h3>
+            <p class="text-xs text-gray-400 mb-4">Identity validation via secure platform database.</p>
+            <input id="auth-phone" type="tel" placeholder="Enter Mobile Number" class="w-full bg-gray-50 border border-gray-300 rounded-lg p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 mb-3">
+            <button onclick="verifyOTP()" class="w-full bg-blue-600 text-white text-sm font-bold py-2.5 rounded-lg">Authenticate with Test OTP</button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 3: GATEWAY PRICING PAYWALL SCREEN
+    ========================================== -->
+    <div id="paywall-screen" class="tab-content max-w-md mx-auto px-4 py-12">
+        <div class="bg-white rounded-2xl shadow-xl border-2 border-red-200 p-6 text-center">
+            <span class="bg-red-100 text-red-800 text-[10px] font-bold px-3 py-1 rounded-full uppercase">Subscription Required</span>
+            <h2 class="text-xl font-black mt-2">Unlock Platform Access Tokens</h2>
+            <p id="paywall-text" class="text-xs text-gray-500 mt-1 mb-6">Choose an automated system license below to proceed with lead handling or product placements.</p>
+            <div id="plans-grid" class="space-y-3 text-left"></div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 4: REPAIR SERVICE LEADS FEED (BLIND BIDDING & MASKED DATA)
+    ========================================== -->
+    <div id="jobs-feed" class="tab-content max-w-3xl mx-auto px-4 py-6">
+        <div class="flex justify-between items-center mb-4">
+            <div>
+                <h2 class="text-xl font-black text-gray-900">On-Demand Operational Radar</h2>
+                <p class="text-xs text-gray-500">Engineers cannot see rival bid values. Clients guess pricing limits independently.</p>
+            </div>
+            <button onclick="postRepairPrompt()" class="bg-blue-600 text-white font-bold text-xs px-3 py-2 rounded-lg"><i class="fa-solid fa-circle-plus"></i> Post Repair</button>
+        </div>
+
+        <!-- Service Item Card Matrix Sample -->
+        <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-4">
+            <div class="flex justify-between items-start">
+                <span class="bg-purple-100 text-purple-800 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Networking / Router</span>
+                <span class="text-xs text-gray-400 font-medium">Ticket ID #9921</span>
+            </div>
+            <h3 class="font-bold text-base text-gray-800">Office LAN network layout needs patch panel crimping</h3>
+            <p class="text-xs text-gray-600 bg-gray-50 p-3 rounded italic border-l-4 border-gray-300">"8 desktop nodes cannot access the shared server pool array after switch deployment."</p>
+            
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                <div>
+                    <span class="text-[10px] text-gray-400 font-bold uppercase block">Customer Estimated Budget Target</span>
+                    <span class="text-lg font-black text-slate-900">₹1,500</span>
+                </div>
+                
+                <!-- Advanced Interaction Module Block -->
+                <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+                    <!-- Secure Masked Telephony Call Engine Button -->
+                    <button onclick="triggerMaskedCall()" class="bg-slate-900 text-white text-xs font-bold px-3 py-2 rounded-lg hover:bg-slate-800">
+                        <i class="fa-solid fa-phone-volume text-green-400 animate-pulse mr-1"></i> Call Secure Line
+                    </button>
+                    <!-- In-App Interactive Google Maps Routing Waypoint Button -->
+                    <button onclick="triggerMapNavigation()" class="bg-blue-600 text-white text-xs font-bold px-3 py-2 rounded-lg hover:bg-blue-700">
+                        <i class="fa-solid fa-map-location-dot mr-1"></i> Launch Route Map
+                    </button>
+                    <button onclick="placeBlindBid()" class="bg-amber-500 text-slate-950 text-xs font-black px-3 py-2 rounded-lg hover:bg-amber-600">Submit Secret Bid</button>
+                </div>
+            </div>
+            <p class="text-[10px] text-red-600 font-medium"><i class="fa-solid fa-eye-slash"></i> Rival bidding price metrics are completely encrypted on this viewport dashboard feed layout.</p>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 5: PROFESSIONAL IT EMPLOYMENT JOB BOARD
+    ========================================== -->
+    <div id="job-board" class="tab-content max-w-3xl mx-auto px-4 py-8">
+        <div class="mb-6">
+            <h2 class="text-2xl font-black text-slate-900">Local IT Employment Board</h2>
+            <p class="text-xs text-gray-500">Full-time vacancies and part-time server deployment contracts in Dehradun.</p>
+        </div>
+
+        <div class="space-y-4">
+            <!-- Job vacancy Item Card -->
+            <div class="bg-white border-l-4 border-green-500 rounded-r-xl p-5 shadow-sm">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Full Time Job</span>
+                        <h3 class="text-base font-bold text-gray-800 mt-1">Desktop Support Technician & System Administrator</h3>
+                        <p class="text-xs text-gray-500">Corporate Office near Pacific Mall, Rajpur Road</p>
+                    </div>
+                    <span class="text-sm font-black text-slate-900">₹18,000 - ₹24,000 / Month</span>
+                </div>
+                <p class="text-xs text-gray-600 mt-2">Requires clean understanding of active directory installations, hardware troubleshooting, backup scripts, and corporate printer driver configurations.</p>
+                <button onclick="applyForJob('System Admin - Rajpur Road')" class="mt-4 bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition">Apply for Job Position</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 6: HYBRID HARDWARE TRADING STORE
+    ========================================== -->
+    <div id="hardware-shop" class="tab-content max-w-5xl mx-auto px-4 py-8">
+        <div class="flex justify-between items-center mb-6">
+            <div>
+                <h2 class="text-2xl font-black text-gray-900">IT Hardware Trading Desk</h2>
+                <p class="text-xs text-gray-500">Both users and engineers can list new or refurbished hardware components here.</p>
+            </div>
+            <button onclick="postProductPrompt()" class="bg-amber-500 text-slate-950 font-black text-xs px-4 py-2.5 rounded-lg"><i class="fa-solid fa-tags"></i> Post Product For Sale</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Component Card Item Box -->
+            <div class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+                <div class="p-4 bg-gray-100 text-center py-6 relative">
+                    <i class="fa-solid fa-hard-drive text-4xl text-gray-300"></i>
+                    <span class="absolute top-2 left-2 bg-amber-500 text-white text-[9px] font-black px-2 py-0.5 rounded">USED / REFURBISHED</span>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-gray-800 truncate">Kingston 500GB NVMe M.2 Internal SSD</h3>
+                    <p class="text-xs text-gray-500 mt-0.5">Listed By: Engineer #ENG_992</p>
+                    <div class="mt-4 pt-3 border-t border-gray-100 flex justify-between items-center">
+                        <span class="text-lg font-black text-slate-900">₹1,850</span>
+                        <button onclick="testAction('Buy Marketplace Hardware')" class="bg-blue-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Buy Component</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 7: CUSTOMER SUPPORT & ENQUIRY CENTER
+    ========================================== -->
+    <div id="support-panel" class="tab-content max-w-lg mx-auto px-4 py-12">
+        <div class="bg-white rounded-2xl shadow-xl p-6 border border-gray-200">
+            <h2 class="text-xl font-black text-gray-800"><i class="fa-solid fa-headset text-blue-600"></i> Help & Enquiries Helpdesk</h2>
+            <p class="text-xs text-gray-500 mt-1 mb-6">Have a question about your subscription, points, or an engineer booking? Submit an instant ticket.</p>
+            
+            <form onsubmit="handleSupportSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Enquiry Type</label>
+                    <select required class="w-full bg-gray-50 border border-gray-300 rounded-lg p-3 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="billing">Subscription & Billing Invoice Help</option>
+                        <option value="dispute">Engineer Dispute / Delayed Arrival</option>
+                        <option value="payout">Wallet & Reward Points Redemption</option>
+                        <option value="other">General Platform Bug / Suggestion</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Elaborate Your Problem</label>
+                    <textarea required rows="4" placeholder="Type your message clear here..." class="w-full bg-gray-50 border border-gray-300 rounded-lg p-3 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-slate-950 text-white font-bold py-3 rounded-xl text-xs transition uppercase tracking-wider">Submit Helpdesk Ticket</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         CORE RUNTIME INTERACTION JAVASCRIPT LOGIC
+    ========================================== -->
+    <script>
+        let currentRole = null;
+        let isAuth = false;
+        let isSubbed = false;
+        let userPoints = 150;
+
+        function navigate(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openLogin(roleType) {
+            currentRole = roleType;
+            document.getElementById('auth-title').innerText = `${roleType} Authentication Node`;
+            navigate('auth-screen');
+        }
+
+        function verifyOTP() {
+            const phone = document.getElementById('auth-phone').value;
+            if (phone.length < 10) { alert('Enter valid number'); return; }
+            
+            isAuth = true;
+            document.getElementById('wallet-bar').classList.remove('hidden');
+            document.getElementById('welcome-user').innerText = `${currentRole} Account Dashboard (+91 ${phone.substring(0,5)}*****)`;
+            
+            if (!isSubbed) {
+                renderPaywallPlans();
+                navigate('paywall-screen');
+            } else {
+                navigate('jobs-feed');
+            }
+        }
+
+        function renderPaywallPlans() {
+            const grid = document.getElementById('plans-grid');
+            grid.innerHTML = '';
+            
+            let options = currentRole === "Engineer" ? [
+                { title: "1-Day Radar License Pass", price: "99" },
+                { title: "Weekly Operational Pass", price: "499" },
+                { title: "Monthly Elite Professional Pass", price: "1499" },
+                { title: "Yearly Unlimited Master License", price: "9999" }
+            ] : [
+                { title: "Weekly Support Plan Membership", price: "199" },
+                { title: "Monthly Premium Account Pass", price: "499" },
+                { title: "Yearly VIP Infrastructure Contract", price: "2499" }
+            ];
+
+            options.forEach(plan => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-50 border border-gray-300 rounded-xl p-4 flex justify-between items-center cursor-pointer hover:border-blue-600 hover:bg-blue-50 transition";
+                card.onclick = () => activateSubscription(plan.title, plan.price);
+                card.innerHTML = `
+                    <div><h4 class="font-bold text-slate-900 text-sm">${plan.title}</h4><p class="text-[10px] text-gray-400">Instant GST Invoice Downloadable</p></div>
+                    <div class="text-right"><span class="text-base font-black text-green-600">₹${plan.price}</span></div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function activateSubscription(title, cost) {
+            isSubbed = true;
+            userPoints += 50; // Award loyalty onboarding bounty points 
+            document.getElementById('reward-points').innerText = userPoints;
+            
+            // Build and show the subscription invoice
+            document.getElementById('invoice-holder').innerHTML = `<strong>Issued To:</strong> ${currentRole} Member (+91 Client Matrix Data)`;
+            document.getElementById('invoice-price').innerText = `₹${cost}.00`;
+            document.getElementById('invoice-total').innerText = `₹${cost}.00`;
+            
+            document.getElementById('nav-badge').className = "bg-green-600 text-[10px] px-2 py-0.5 rounded font-bold text-white";
+            document.getElementById('nav-badge').innerText = "Premium Active";
+            
+            document.getElementById('invoice-display').classList.remove('hidden');
+            alert(`🔒 Payment Confirmed! Your official subscription tax receipt invoice has been generated below.`);
+            navigate('home');
+        }
+
+        // Feature Action Simulations
+        function triggerMaskedCall() {
+            if (!isAuth || !isSubbed) { testAction('Secure Call Connection'); return; }
+            alert("[SECURE VIRTUAL TELEPHONY HANDSHAKE]\nRouting phone line call through our central cloud hosting bridge number: +91 11-4084-XXXX.\n\nYour real personal phone number is 100% hidden from the client.");
+        }
+
+        function triggerMapNavigation() {
+            if (!isAuth || !isSubbed) { testAction('Launch Waypoint Mapping Routing'); return; }
+            alert("[MOCK MAP NAVIGATION ENGINE ACTIVE]\nConnecting with device GPS mapping sensors...\n\nTarget Destination Node established: Karanpur Market Area, Dehradun.\nRouting coordinates complete via local street maps layout.");
+        }
+
+        function placeBlindBid() {
+            if (!isAuth || !isSubbed) { testAction('Submit Private Bidding'); return; }
+            const bid = prompt("Enter your absolute private bid amount (₹) for this troubleshooting ticket:", "1200");
+            if(bid) {
+                alert(`Your offer price of ₹${bid} has been transmitted blindly to the customer's portal dashboard view screen. No competing technicians can examine your entered price valuation parameter.`);
+            }
+        }
+
+        function postRepairPrompt() {
+            if (!isAuth || !isSubbed) { testAction('Post Private Repair Ticket Request'); return; }
+            alert("Your new private tracking issue ticket has been broadcasted onto the encrypted local engineering radar screens.");
+        }
+
+        function postProductPrompt() {
+            if (!isAuth || !isSubbed) { testAction('Publish Marketplace Item Listing Ad'); return; }
+            alert("Your target description and hardware price parameter metrics have been synchronized into the global shop grid indexes.");
+        }
+
+        function applyForJob(title) {
+            if (!isAuth || !isSubbed) { testAction('Submit Job Board Application'); return; }
+            alert(`Success! Your profile, technical rating, and credentials have been filed into the recruitment terminal review list for: "${title}".`);
+        }
+
+        function redeemPoints() {
+            if (userPoints < 100) {
+                alert("Insufficient Points Balance: Minimum point bundle tier threshold to unlock redemption discount is 100 points.");
+                return;
+            }
+            alert(`Success! Redeemed 100 reward points from your balance asset sheet. A custom ₹100 discount ledger coupon balance credit has been applied to your next system renewal pass!`);
+            userPoints -= 100;
+            document.getElementById('reward-points').innerText = userPoints;
+        }
+
+        function handleSupportSubmit(e) {
+            e.preventDefault();
+            alert("Ticket Lodged! Your support query reference entry tracking ID has been dispatched to our tech support backend operators.");
+            navigate('home');
+        }
+    </script>
+</body>
+</html>
